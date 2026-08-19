@@ -1,6 +1,6 @@
 [package]
 name = "varn-demo-pkg"
-version = "1.0.0"
+version = "1.0.1"
 main = "lib.vn"
 
 [dependencies]
