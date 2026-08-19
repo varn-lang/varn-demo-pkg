@@ -1,0 +1,30 @@
+import * as fs from "std:fs"
+import * as sys from "std:sys"
+import * as time from "std:time"
+
+export function greet(name: str): str {
+    return "Hola " + name + " desde el paquete remoto carlos-burelo/varn-demo-pkg v1.0.0!"
+}
+
+export function writeDemoLog(filename: str, message: str): bool {
+    let timestamp = time.now()
+    let content = "[" + timestamp.toString() + "] DEMO LOG: " + message + "\n"
+    return fs.writeFile(filename, content)
+}
+
+export function readDemoLog(filename: str): str {
+    if (!fs.exists(filename)) {
+        return "Log no existe"
+    }
+    return fs.readFile(filename)
+}
+
+export function calculateMetrics(data: int[]): { count: int, sum: int, avg: float } {
+    let sum = 0
+    for (x in data) {
+        sum = sum + x
+    }
+    let count = data.len()
+    let avg: float = count > 0 ? (sum as float) / (count as float) : 0.0
+    return { count: count, sum: sum, avg: avg }
+}
