@@ -1,31 +1,30 @@
-import { read, write, remove, exists } from "std:fs"
-import { env, platform, cwd } from "std:sys"
+import { readText, writeText, exists } from "std:fs"
 import { now } from "std:time"
 
 export function greet(name: str): str {
-    return "Hola " + name + " desde el paquete remoto carlos-burelo/varn-demo-pkg v1.0.1!"
+    return `Hola ${name} desde el paquete varn-demo-pkg v1.0.2!`
 }
 
 export function writeDemoLog(filename: str, message: str): bool {
-    let timestamp = now()
-    let content = "[" + timestamp.toString() + "] DEMO LOG: " + message + "\n"
-    write(filename, content)
+    const timestamp = now()
+    const content = `[${timestamp.toString()}] DEMO LOG: ${message}\n`
+    writeText(filename, content)
     return exists(filename)
 }
 
 export function readDemoLog(filename: str): str {
-    if (!exists(filename)) {
+    if(!exists(filename)) {
         return "Log no existe"
     }
-    return read(filename)
+    return readText(filename)
 }
 
 export function calculateMetrics(data: int[]): { count: int, sum: int, avg: float } {
+    const count = data.length
     let sum = 0
-    let count = data.length
-    for (let i = 0; i < count; i = i + 1) {
+    for(let i = 0; i < count; i = i + 1) {
         sum = sum + data[i]
     }
-    let avg: float = count > 0 ? (sum as float) / (count as float) : 0.0
+    const avg: float = count > 0 ? (sum as float) / (count as float) : 0.0
     return { count: count, sum: sum, avg: avg }
 }

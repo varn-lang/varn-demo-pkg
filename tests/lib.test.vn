@@ -1,0 +1,21 @@
+import { describe, it, expect } from "std:test"
+import { greet, calculateMetrics } from "../lib.vn"
+
+await describe("varn-demo-pkg", async () => {
+    await it("greets by name", async () => {
+        expect(greet("Ana")).toContain("Hola Ana")
+    })
+
+    await it("computes metrics", async () => {
+        const m = calculateMetrics([2, 4, 6])
+        expect(m.count).toBe(3)
+        expect(m.sum).toBe(12)
+        expect(m.avg).toBe(4.0)
+    })
+
+    await it("handles an empty list", async () => {
+        const m = calculateMetrics([])
+        expect(m.count).toBe(0)
+        expect(m.avg).toBe(0.0)
+    })
+})

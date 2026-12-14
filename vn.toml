@@ -1,0 +1,9 @@
+name = "varn-demo-pkg"
+version = "1.0.2"
+main = "lib.vn"
+
+[dependencies]
+
+[tasks]
+check = ["check lib.vn", "lint lib.vn"]
+test = ["test"]
